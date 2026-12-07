@@ -1,43 +1,3 @@
-.global math
-.type math, %function
-
-math:
-// extern "C" void math(char* arr1, char* arr2, char op, char* ans);
-//                      x0          x1          w2       x3
-  cmp w2, #'+'
-  b.eq plus
-
-  cmp w2, #'-'
-  b.eq minus
-
-  cmp w2, #'*'
-  b.eq multiply
-
-done:
-  ret
-
-plus:
-  ld1 {v0.16b}, [x0]
-  ld1 {v1.16b}, [x1]
-  add v2.16b, v0.16b, v1.16b
-  st1 {v2.16b}, [x3]
-  b.al done
-
-minus:
-  ld1 {v0.16b}, [x0]
-  ld1 {v1.16b}, [x1]
-  sub v2.16b, v0.16b, v1.16b
-  st1 {v2.16b}, [x3]
-  b.al done
-
-multiply:
-  ld1 {v0.16b}, [x0]
-  ld1 {v1.16b}, [x1]
-  mul v2.16b, v0.16b, v1.16b
-  st1 {v2.16b}, [x3]
-  b.al done
-ren_1038535@class-server:~/final$ ^C
-ren_1038535@class-server:~/final$ cat Signal.cpp
 #include <iostream>
 #include <string>
 #include <signal.h>
@@ -66,10 +26,16 @@ void sigint_handler(int SID){
     if(ans[i] != a){
       cin.clear();
       cout << "DID YOU EVEN PASS ELEMENTARY MATH ? " << endl;
+      delete[] arr1;
+      delete[] arr2;
+      delete[] ans;
       return;
     }
   }
   cout << "WOW I CAN'T BELIEVE YOU CAN DO ELEMENTARY MATH!?!?" << endl;
+      delete[] arr1;
+      delete[] arr2;
+      delete[] ans;
   exit(0);
 }
 void sigquit_handler(int SID){
@@ -99,10 +65,16 @@ void sigquit_handler(int SID){
     if(ans[i] != a){
       cin.clear();
       cout << "DID YOU EVEN PASS ELEMENTARY MATH ? " << endl;
+      delete[] arr1;
+      delete[] arr2;
+      delete[] ans;
       return;
     }
   }
   cout << "WOW I CAN'T BELIEVE YOU CAN DO ELEMENTARY MATH!?!?" << endl;
+      delete[] arr1;
+      delete[] arr2;
+      delete[] ans;
   exit(0);
 }
 void sigtstp_handler(int SID){
@@ -124,10 +96,16 @@ void sigtstp_handler(int SID){
     if(ans[i] != a){
       cin.clear();
       cout << "DID YOU EVEN PASS ELEMENTARY MATH ? " << endl;
+      delete[] arr1;
+      delete[] arr2;
+      delete[] ans;
       return;
     }
   }
   cout << "WOW I CAN'T BELIEVE YOU CAN DO ELEMENTARY MATH!?!?" << endl;
+      delete[] arr1;
+      delete[] arr2;
+      delete[] ans;
   exit(0);
 }
 
